@@ -1089,12 +1089,6 @@ class AbstractScalaOpenSearchScalaSparkSQL(prefix: String, readMetadata: jl.Bool
     val df = opensearchDataSource("pd_starts_with")
     var filter = df.filter(df("airport").startsWith("O"))
 
-    if (!keepHandledFilters && !strictPushDown) {
-      // term query pick field with multi values
-      assertEquals(2, filter.count())
-      return
-    }
-
     filter.show
     if (strictPushDown) {
       assertEquals(0, filter.count()) // Strict means specific terms matching, and the terms are lowercased
@@ -1108,12 +1102,6 @@ class AbstractScalaOpenSearchScalaSparkSQL(prefix: String, readMetadata: jl.Bool
   def testDataSourcePushDown10EndsWith() {
     val df = opensearchDataSource("pd_ends_with")
     var filter = df.filter(df("airport").endsWith("O"))
-
-    if (!keepHandledFilters && !strictPushDown) {
-      // term query pick field with multi values
-      assertEquals(2, filter.count())
-      return
-    }
 
     filter.show
     if (strictPushDown) {
@@ -1158,12 +1146,6 @@ class AbstractScalaOpenSearchScalaSparkSQL(prefix: String, readMetadata: jl.Bool
     if (strictPushDown) {
       // OTP fails due to strict matching/analyzed
       assertEquals(1, filter.count())
-      return
-    }
-
-    if (!keepHandledFilters) {
-      // term query pick field with multi values
-      assertEquals(3, filter.count())
       return
     }
 

@@ -207,6 +207,5 @@ class DataFrameValueWriterTest {
       TimeZone.setDefault(defaultTimeZone)
     }
   }
-  }
 
 }

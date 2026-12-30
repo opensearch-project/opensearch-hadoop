@@ -68,7 +68,7 @@ sparkVariants {
             add(variant.configuration('implementation'), "org.apache.spark:spark-streaming_${variant.scalaMajorVersion}:$variant.sparkVersion") {
                 exclude group: 'org.apache.hadoop'
             }
-            add(variant.configuration('implementation'), "org.slf4j:slf4j-api:2.0.17") {
+            add(variant.configuration('implementation'), "org.slf4j:slf4j-api:2.0.20") {
                 because 'spark exposes slf4j components in traits that we need to extend'
             }
             add(variant.configuration('implementation'), "commons-logging:commons-logging:1.3.6")
@@ -81,7 +81,7 @@ sparkVariants {
 
             // Scala compiler needs these for arcane reasons, but they are not used in the api nor the runtime
             add(variant.configuration('compileOnly'), "org.apache.hadoop.thirdparty:hadoop-shaded-protobuf_3_7:1.1.1")
-            add(variant.configuration('compileOnly'), "com.fasterxml.jackson.core:jackson-annotations:2.21")
+            add(variant.configuration('compileOnly'), "com.fasterxml.jackson.core:jackson-annotations:2.22")
             add(variant.configuration('compileOnly'), "org.json4s:json4s-jackson_${variant.scalaMajorVersion}:3.6.6")
             add(variant.configuration('compileOnly'), "org.json4s:json4s-ast_${variant.scalaMajorVersion}:3.6.6")
             add(variant.configuration('compileOnly'), "org.apache.spark:spark-tags_${variant.scalaMajorVersion}:$variant.sparkVersion")

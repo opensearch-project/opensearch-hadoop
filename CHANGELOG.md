@@ -11,6 +11,7 @@ Inspired from [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ### Fixed
 - Fix Spark SQL pushdown of `In`, `LIKE` and `Not` on string fields returning too few rows in non-strict mode ([#825](https://github.com/opensearch-project/opensearch-hadoop/issues/825))
+- Write Spark `DateType` values as UTC start of day so the stored date does not shift by the JVM timezone offset on non UTC JVMs ([#798](https://github.com/opensearch-project/opensearch-hadoop/issues/797))
 
 ### Dependencies
 - Bumps `commons-logging:commons-logging` from 1.3.5 to 1.3.6

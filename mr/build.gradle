@@ -65,7 +65,7 @@ dependencies {
 
     testImplementation(project(":test:shared"))
     testImplementation("com.fasterxml.jackson.core:jackson-databind:2.21.3")
-    testImplementation("io.netty:netty-all:4.2.10.Final")
+    testImplementation("io.netty:netty-all:4.2.15.Final")
     testImplementation("org.elasticsearch:securemock:1.2")
 
     itestEmbedded(project(":test:shared"))
@@ -76,12 +76,12 @@ dependencies {
         exclude group: "org.apache.directory.api", module: "api-ldap-schema-data"
         exclude group: 'com.fasterxml.jackson.core'
     }
-    implementation "software.amazon.awssdk:auth:2.44.4"
-    implementation "software.amazon.awssdk:regions:2.44.4"
-    implementation "software.amazon.awssdk:http-client-spi:2.44.4"
-    implementation "software.amazon.awssdk:identity-spi:2.44.4"
-    implementation "software.amazon.awssdk:utils:2.44.4"
-    implementation "software.amazon.awssdk:sdk-core:2.44.4"
+    implementation "software.amazon.awssdk:auth:2.55.11"
+    implementation "software.amazon.awssdk:regions:2.55.11"
+    implementation "software.amazon.awssdk:http-client-spi:2.55.11"
+    implementation "software.amazon.awssdk:identity-spi:2.55.11"
+    implementation "software.amazon.awssdk:utils:2.55.11"
+    implementation "software.amazon.awssdk:sdk-core:2.55.11"
     implementation "com.google.auth:google-auth-library-oauth2-http:1.30.1"
     implementation "com.google.auth:google-auth-library-credentials:1.30.1"
     implementation "com.google.http-client:google-http-client:1.45.2"
